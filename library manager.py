@@ -5,25 +5,18 @@ def print_book(book):
 
 
 def add_book():
- while True:
-    user_want=input("do you wanr to add book (y/n)? ")
-    if user_want =="y":
        title=input("Title: ")
        author=input("Author: ")
        category=input("category: ")
        price=float(input("Price: "))
        dic_books={
-        "Title":title,
+        "title":title,
         "author":author,
         "category":category,
         "price":price
     }
        books.append(dic_books)
-    elif user_want=="n": 
-       break
-    else:
-       print("you should write 'y' for add books 'n' for no")  
- return books
+       print("Book added successfully ✅")
 
 def show_books():
     if not books:
@@ -63,7 +56,7 @@ def edit_book():
            book["Title"]=input("Title: ")
            book["author"] =input("author: ")
            book["category"]=input("category")
-           book[ "price"]=input("price" )
+           book[ "price"]=float(input("price" ))
            print("Book updated successfully ✅")
            break
    else:
