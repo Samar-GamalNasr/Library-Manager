@@ -1,6 +1,6 @@
 books=[]
 def print_book(book):
-    print(f"Title: {book['Title']}, Author: {book['author']}, Category: {book['category']}, Price: {book['price']}")
+    print(f"Title: {book['title']}, Author: {book['author']}, Category: {book['category']}, Price: {book['price']}")
 
 
 
@@ -26,24 +26,33 @@ def show_books():
          print_book(book)
          
 
-def search_books():
-   search_title=input("what is the name of the book you want : ")
+def search_book(title):
+   results = []
    for book in books:
-       if  search_title.lower() == book["Title"].lower():
-         print_book(book)
-         break
-   else:
-          print("not found")
+        if title.lower() in book["title"].lower(): 
+         results.append(book)
+   return results
                
+def search_books():
+    search_title = input("What is the name of the book you want: ")
+    results = search_book(search_title)
+    if results:
+        for book in results:
+            print_book(book)
+    else:
+        print("Not found")
 
-
-def delete_books():
-   delete_title=input("what is the book title you want to delete it: ")
-   for book in books:
-        if delete_title.lower() == book["Title"].lower():
+def delete_book(title):
+    for book in books:
+        if title.lower() in book["title"].lower():
             books.remove(book)
-            print(f"{delete_title} has been deleted.")
-            break
+            return True
+    return False  
+
+def delete_book_interactive():
+   delete_title=input("what is the book title you want to delete it: ")
+   if delete_book(delete_title):
+            print(f"{delete_title} has been deleted.")        
    else:
         print("Not found")
 
@@ -52,11 +61,11 @@ def delete_books():
 def edit_book():
    edit=input("enter title of book :")
    for book in books:
-        if edit.lower() == book["Title"].lower():
-           book["Title"]=input("Title: ")
+        if edit.lower() == book["title"].lower():
+           book["title"]=input("Title: ")
            book["author"] =input("author: ")
-           book["category"]=input("category")
-           book[ "price"]=float(input("price" ))
+           book["category"]=input("category: ")
+           book[ "price"]=float(input("price= " ))
            print("Book updated successfully ✅")
            break
    else:
@@ -80,7 +89,7 @@ def menu():
          case '3':
             search_books()  
          case '4':
-            delete_books()
+            delete_book_interactive()
          case '5':  
             edit_book() 
          case '0':
