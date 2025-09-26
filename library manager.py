@@ -1,4 +1,9 @@
 books=[]
+def print_book(book):
+    print(f"Title: {book['Title']}, Author: {book['author']}, Category: {book['category']}, Price: {book['price']}")
+
+
+
 def add_book():
  while True:
     user_want=input("do you wanr to add book (y/n)? ")
@@ -19,19 +24,20 @@ def add_book():
     else:
        print("you should write 'y' for add books 'n' for no")  
  return books
+
 def show_books():
     if not books:
        print("no books here")
     else:
        for book in books:
-         print(f"Title: {book['Title']}, Author: {book['author']}, Category: {book['category']}, Price: {book['price']}")
+         print_book(book)
          
 
 def search_books():
    search_title=input("what is the name of the book you want : ")
    for book in books:
        if  search_title.lower() == book["Title"].lower():
-         print(f"Title: {book['Title']}, Author: {book['author']}, Category: {book['category']}, Price: {book['price']}") 
+         print_book(book)
          break
    else:
           print("not found")
